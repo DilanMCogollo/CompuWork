@@ -1,3 +1,5 @@
+package com.compuwork.models;
+
 public abstract class Empleado {
 
     protected int idEmpleado;

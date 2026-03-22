@@ -1,5 +1,6 @@
+package com.compuwork.models;
+
 import java.time.LocalDate;
-import java.util.Date;
 
 public class EmpleadoPermanente extends Empleado {
     private double salario;

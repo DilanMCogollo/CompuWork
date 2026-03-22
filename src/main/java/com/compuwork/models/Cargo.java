@@ -1,3 +1,5 @@
+package com.compuwork.models;
+
 public enum Cargo {
     JUNIOR(0.05),
     MID(0.10),

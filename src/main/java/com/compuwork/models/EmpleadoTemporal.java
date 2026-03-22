@@ -1,5 +1,8 @@
+package com.compuwork.models;
+
+import com.compuwork.models.Empleado;
+
 import java.time.LocalDate;
-import java.util.Date;
 
 public class EmpleadoTemporal extends Empleado {
     private LocalDate fechaInicio;

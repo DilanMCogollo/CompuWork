@@ -1,3 +1,5 @@
+package com.compuwork.models;
+
 import java.util.LinkedList;
 
 public class Departamento {
