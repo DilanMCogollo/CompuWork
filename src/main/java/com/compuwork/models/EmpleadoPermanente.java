@@ -39,4 +39,10 @@ public class EmpleadoPermanente extends Empleado {
     public double calcularBeneficios(){
         return salario*cargo.obTenerPorcentajeBeneficio();
     }
+
+    public void actualizarPermanente(double salario,Cargo cargo,LocalDate fechaInicio){
+        this.fechaInicio =fechaInicio ;
+        this.salario = salario;
+        this.cargo = cargo;
+    }
 }

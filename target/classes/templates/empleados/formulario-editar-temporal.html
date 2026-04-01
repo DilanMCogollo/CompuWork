@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="contenido" class="flex items-center justify-center min-h-screen">
+
+    <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-lg">
+        <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+            Editar empleado temporal
+        </h1>
+
+        <form th:action="@{/empleados/editar/{id}(id=${empleado.idEmpleado})}" method="post" class="space-y-4">
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Nombre</label>
+                <input type="text" name="nombre"
+                       th:value="${empleado.nombre}"
+                       class="mt-1 w-full px-3 py-2 border rounded-lg"
+                       required>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Apellido</label>
+                <input type="text" name="apellido"
+                       th:value="${empleado.apellido}"
+                       class="mt-1 w-full px-3 py-2 border rounded-lg"
+                       required>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Documento</label>
+                <input type="text" name="documento"
+                       th:value="${empleado.documento}"
+                       class="mt-1 w-full px-3 py-2 border rounded-lg"
+                       required>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Valor hora</label>
+                    <input type="number" name="valorHora" min="0"
+                           th:value="${empleado.valorHora}"
+                           class="mt-1 w-full px-3 py-2 border rounded-lg"
+                           required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Horas trabajadas</label>
+                    <input type="number" name="horaTrabajada" min="0"
+                           th:value="${empleado.horaTrabajada}"
+                           class="mt-1 w-full px-3 py-2 border rounded-lg"
+                           required>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Fecha inicio</label>
+                    <input type="date" name="fechaInicio"
+                           th:value="${empleado.fechaInicio}"
+                           class="mt-1 w-full px-3 py-2 border rounded-lg"
+                           required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Fecha fin</label>
+                    <input type="date" name="fechaFin"
+                           th:value="${empleado.fechaFin}"
+                           class="mt-1 w-full px-3 py-2 border rounded-lg"
+                           required>
+                </div>
+            </div>
+
+            <div class="flex gap-4 pt-4">
+                <button type="submit"
+                        class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg">
+                    Actualizar
+                </button>
+
+                <a href="/empleados"
+                   class="w-full text-center bg-gray-200 hover:bg-gray-300 py-2 rounded-lg">
+                    Cancelar
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+</body>
+</html>

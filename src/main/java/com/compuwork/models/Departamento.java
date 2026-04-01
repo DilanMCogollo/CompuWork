@@ -58,7 +58,12 @@ public class Departamento {
         this.empleados.remove(empleado);
     }
 
-    public LinkedList<Empleado> ListarEmpleados() {
+    public LinkedList<Empleado> listarEmpleados() {
         return this.empleados;
+    }
+
+    public  void actualizar(String nombre, String descripcion){
+        this.nombre=nombre;
+        this.descripcion=descripcion;
     }
 }

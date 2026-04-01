@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="contenido" class="max-w-5xl mx-auto p-6">
+
+    <!-- HEADER -->
+    <div class="mb-6">
+        <h1 class="text-3xl font-bold text-gray-800"
+            th:text="${departamento.nombre}"></h1>
+
+        <p class="text-gray-500 mt-1"
+           th:text="${departamento.descripcion}"></p>
+    </div>
+
+    <!-- ASOCIAR -->
+    <div class="bg-white shadow rounded-lg p-4 mb-6">
+
+        <h2 class="text-lg font-semibold text-gray-700 mb-3">
+            Agregar empleado
+        </h2>
+
+        <div th:if="${#lists.isEmpty(empleadosDisponibles)}">
+            <p class="text-red-500">
+                No hay empleados disponibles
+            </p>
+        </div>
+
+        <form th:if="${!#lists.isEmpty(empleadosDisponibles)}"
+              th:action="@{'/departamentos/' + ${departamento.idDepartamento} + '/asociar'}"
+              method="post"
+              class="flex gap-2">
+
+            <select name="empleadoId"
+                    class="flex-1 border rounded px-3 py-2">
+                <option th:each="emp : ${empleadosDisponibles}"
+                        th:value="${emp.idEmpleado}"
+                        th:text="${emp.nombre + ' ' + emp.apellido}">
+                </option>
+            </select>
+
+            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 rounded">
+                Asociar
+            </button>
+        </form>
+    </div>
+
+    <!-- LISTA EMPLEADOS -->
+    <div class="bg-white shadow rounded-lg p-4">
+
+        <h2 class="text-lg font-semibold text-gray-700 mb-3">
+            Empleados del departamento
+        </h2>
+
+        <table class="w-full border-collapse">
+            <thead>
+            <tr class="bg-gray-100 text-gray-700 text-left">
+                <th class="p-3">Nombre</th>
+                <th class="p-3">Documento</th>
+                <th class="p-3 text-center">Acción</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:if="${#lists.isEmpty(departamento.listarEmpleados())}">
+                <td colspan="3" class="text-center text-gray-400 p-4">
+                    No hay empleados asociados
+                </td>
+            </tr>
+
+            <tr th:each="emp : ${departamento.listarEmpleados()}"
+                class="border-b hover:bg-gray-50">
+
+                <td class="p-3"
+                    th:text="${emp.nombre + ' ' + emp.apellido}"></td>
+
+                <td class="p-3"
+                    th:text="${emp.documento}"></td>
+
+                <td class="p-3 text-center">
+                    <form th:action="@{'/departamentos/' + ${departamento.idDepartamento} + '/desasociar'}"
+                          method="post">
+                        <input type="hidden"
+                               name="empleadoId"
+                               th:value="${emp.idEmpleado}" />
+
+                        <button class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded">
+                            Quitar
+                        </button>
+                    </form>
+                </td>
+
+            </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <a href="/departamentos"
+       class="inline-block mt-4 bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded">
+        Volver
+    </a>
+
+</div>
+
+</body>
+</html>

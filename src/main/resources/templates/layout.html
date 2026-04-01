@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Compuwork</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+    <div class="flex min-h-screen">
+        <aside class="w-64 bg-gray-900 text-white p-5 space-y-4">
+            <h2 class="text-2xl font-bold mb-6">Compuwork</h2>
+
+            <nav class="space-y-2">
+                <a href="/empleados" class="block px-3 rounded hover:bg-gray-700">
+                    Empleados
+                </a>
+                <a href="/departamentos" class="block px-3 rounded hover:bg-gray-700">
+                    Departamentos
+                </a>
+                <a href="/reportes" class="block px-3 rounded hover:bg-gray-700">
+                    Reportes
+                </a>
+            </nav>
+        </aside>
+        <main class="flex-1 p-6">
+            <div th:replace="~{${vista} :: ${fragmento}}"></div>
+        </main>
+    </div>
+</body>
+
+</html>

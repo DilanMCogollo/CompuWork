@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="contenido" class="max-w-6xl mx-auto p-6">
+
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold text-gray-800">
+            Gestión de departamentos - compuwork
+        </h1>
+
+        <a href="/departamentos/nuevo"
+           class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md">
+            + Nuevo departamento
+        </a>
+    </div>
+
+    <table class="w-full border-collapse">
+        <thead>
+        <tr class="bg-blue-100 text-gray-700 text-left">
+            <th class="p-3">Id</th>
+            <th class="p-3">Nombre</th>
+            <th class="p-3">Descripción</th>
+            <th class="p-3"># Empleados</th>
+            <th class="p-3 text-center">Acción</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:if="${#lists.isEmpty(departamentos)}">
+            <td colspan="5" class="text-center text-gray-400 p-4">
+                No hay departamentos registrados
+            </td>
+        </tr>
+
+        <tr th:each="dep : ${departamentos}"
+            class="border-b hover:bg-gray-50">
+
+            <td class="p-3" th:text="${dep.idDepartamento}"></td>
+
+            <td class="p-3 font-semibold text-gray-800"
+                th:text="${dep.nombre}"></td>
+
+            <td class="p-3 text-gray-600"
+                th:text="${dep.descripcion}"></td>
+
+            <td class="p-3">
+                <span class="bg-blue-200 text-blue-800 px-2 py-1 rounded text-sm"
+                      th:text="${dep.listarEmpleados().size()}"></span>
+            </td>
+
+            <td class="p-3 text-center space-x-2">
+                <a th:href="@{'/departamentos/' + ${dep.idDepartamento}}"
+                   class="bg-indigo-500 hover:bg-indigo-600 text-white px-3 py-1 rounded">
+                    Ver
+                </a>
+                <a th:href="@{'/departamentos/editar/' + ${dep.idDepartamento}}"
+                   class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded">
+                    Editar
+                </a>
+
+                <form th:action="@{'/departamentos/eliminar/' + ${dep.idDepartamento}}"
+                      method="post" class="inline">
+                    <button class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded">
+                        Eliminar
+                    </button>
+                </form>
+            </td>
+
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

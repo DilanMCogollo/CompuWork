@@ -36,4 +36,19 @@ public class EmpleadoTemporal extends Empleado {
         return fechaFin;
     }
 
+    public double getValorHora() {return valorHora;}
+
+    public double getHoraTrabajada() {return horaTrabajada;}
+
+    public void actualizarTemporal(double valorHora,double horaTrabajada,LocalDate fechaInicio,LocalDate fechaFin){
+        if(fechaFin.isBefore(fechaInicio)){
+            throw new IllegalArgumentException("Fecha fin debe ser posterior a inicio");
+        }
+        this.valorHora=valorHora;
+        this.horaTrabajada=horaTrabajada;
+        this.fechaInicio=fechaInicio;
+        this.fechaFin=fechaFin;
+
+    }
+
 }

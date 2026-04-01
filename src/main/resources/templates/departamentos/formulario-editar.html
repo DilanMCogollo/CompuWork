@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="contenido" class="max-w-xl mx-auto p-6">
+
+    <h1 class="text-2xl font-bold text-gray-800 mb-6">
+        Editar Departamento
+    </h1>
+
+    <form th:action="@{'/departamentos/editar/' + ${departamento.idDepartamento}}"
+          method="post"
+          class="bg-white shadow-md rounded-lg p-6 space-y-4">
+
+        <div>
+            <label class="block text-gray-700 mb-1">Nombre</label>
+            <input type="text" name="nombre"
+                   th:value="${departamento.nombre}"
+                   class="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:ring-blue-200"
+                   required>
+        </div>
+
+        <div>
+            <label class="block text-gray-700 mb-1">Descripción</label>
+            <textarea name="descripcion"
+                      th:text="${departamento.descripcion}"
+                      class="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:ring-blue-200"
+                      rows="3"
+                      required></textarea>
+        </div>
+
+        <div class="flex justify-between">
+            <a href="/departamentos"
+               class="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded">
+                Volver
+            </a>
+
+            <button class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded">
+                Actualizar
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

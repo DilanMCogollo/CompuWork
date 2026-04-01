@@ -27,36 +27,20 @@ public class ReporteDesempeno {
         this.observaciones=observaciones;
     }
 
-    public String generarReporte(){
-        double porcentajeResultado=calcularPorcentaje();
-        return String.format(
-                "Reporte: #%d | Empleado: %s | Puntaje: %.2f | Nivel: %s | observaciones: %s",
-                idReporte,empleado.getNombre(),porcentajeResultado,this.clasificarNivel(porcentajeResultado),this.observaciones
-        );
-    }
-
-    public void exportarReporte(int formatoExporte){
-        String contenido=generarReporte();
-
-        switch (formatoExporte){
-            case 1:
-                System.out.println("Opción escogida PDF previsualización de resultado");
-                System.out.println(contenido);
-                System.out.println("Reporte exportado a PDF");
-                break;
-            case 2:
-                System.out.println("Opción escogida CSV previsualización de resultado");
-                System.out.println(contenido);
-                System.out.println("Reporte exportado a CSV");
-                break;
-        }
-    }
+    public int getIdReporte(){ return idReporte; }
+    public Empleado getEmpleado(){ return empleado; }
+    public LocalDate getFechaReporte(){ return fechaReporte; }
+    public double getPuntajeAsistencia(){ return puntajeAsistencia; }
+    public double getPuntajeCumplimiento(){ return puntajeCumplimiento; }
+    public double getPuntajeCalidad(){ return puntajeCalidad; }
+    public String getObservaciones(){ return observaciones; }
 
     public double calcularPorcentaje(){
         return (puntajeAsistencia * 0.30)+(puntajeCumplimiento * 0.40)+ (puntajeCalidad * 0.30);
     }
 
-    private  String clasificarNivel(double puntaje){
+    public  String clasificarNivel(){
+        double puntaje=calcularPorcentaje();
         if(puntaje>=90) return "Excelente";
         if(puntaje>=70) return "Bueno";
         if(puntaje>=50) return "Regular";

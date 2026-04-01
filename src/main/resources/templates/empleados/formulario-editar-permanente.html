@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http//www.thymeleaf.org">
+<body>
+<div th:fragment="contenido" class="flex items-center justify-center min-h-screen">
+    <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-md">
+        <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+            Editar empleado permanente
+        </h1>
+
+        <form th:action="@{/empleados/editar/{id}(id=${empleado.idEmpleado})}" method="post" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700"> Nombre</label>
+                <input type="text" name="nombre" th:value="${empleado.nombre}" class="mt-1 w-full px-3 py-2 border rounded-lg" required>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Apellido</label>
+                <input type="text" name="apellido" th:value="${empleado.apellido}" class="mt-1 w-full px-3 py-2 border rounded-lg" required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Documento</label>
+                <input type="text" name="documento"
+                       th:value="${empleado.documento}"
+                       class="mt-1 w-full px-3 py-2 border rounded-lg"
+                       required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Salario base</label>
+                <input type="number" name="salario" min="0"
+                       th:value="${empleado.salario}"
+                       class="mt-1 w-full px-3 py-2 border rounded-lg"
+                       required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Fecha ingreso</label>
+                <input type="date" name="fechaInicio"
+                       th:value="${empleado.fechaInicio}"
+                       class="mt-1 w-full px-3 py-2 border rounded-lg"
+                       required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Cargo</label>
+                <select name="cargo"
+                        class="mt-1 w-full px-3 py-2 border rounded-lg">
+
+                    <option th:each="c : ${cargos}"
+                            th:value="${c}"
+                            th:text="${c}"
+                            th:selected="${c == empleado.cargo}">
+                    </option>
+
+                </select>
+            </div>
+            <div class="flex gap-4 pt-4">
+                <button type="submit"
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg">
+                    Actualizar
+                </button>
+
+                <a href="/empleados"
+                   class="w-full text-center bg-gray-200 hover:bg-gray-300 py-2 rounded-lg">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
+</body>
+</html>

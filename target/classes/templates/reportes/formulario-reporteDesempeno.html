@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="contenido" class="max-w-xl mx-auto p-6">
+
+    <h2 class="text-xl font-bold mb-4">Nuevo Reporte</h2>
+
+    <form action="/reportes/nuevo" method="post" class="space-y-3">
+
+        <select name="empleadoId" class="w-full border p-2">
+            <option th:each="emp : ${empleados}"
+                    th:value="${emp.idEmpleado}"
+                    th:text="${emp.nombre}">
+            </option>
+        </select>
+
+        <input type="number" name="asistencia" step="0.1" min="0" max="100" placeholder="Asistencia (0 - 100)" class="w-full border p-2">
+        <input type="number" name="cumplimiento" step="0.1" min="0" max="100" placeholder="Cumplimiento (0 - 100)" class="w-full border p-2">
+        <input type="number" name="calidad" step="0.1" min="0" max="100" placeholder="Calidad (0 - 100)" class="w-full border p-2">
+
+        <textarea name="observaciones" class="w-full border p-2"></textarea>
+
+        <button class="bg-blue-600 text-white px-4 py-2 rounded">
+            Guardar
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

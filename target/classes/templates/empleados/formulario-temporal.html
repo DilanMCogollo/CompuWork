@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <div th:fragment="contenido" class="flex items-center justify-center min-h-screen">
+        <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-lg">
+            <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">Nuevo empleado temporal</h1>
+
+            <form action="/empleados/nuevo-temporal" method="post" class="space-y-4">
+                <div class="form-group">
+                    <label  class="block text-sm font-medium text-gray-700">Nombre</label>
+                    <input type="text" name="nombre" required  class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                </div>
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-gray-700">Apellido</label>
+                    <input type="text" name="apellido" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                </div>
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-gray-700">Documento</label>
+                    <input type="text" name="documento" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                </div>
+                <div class="grid grid-cols2 gap-4">
+                    <div class="form-group">
+                        <label class="block text-sm font-medium text-gray-700">Valor hora</label>
+                        <input type="number" name="valorHora" min="0" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="block text-sm font-medium text-gray-700">Horas trabajadas</label>
+                        <input type="number" name="horaTrabajada" min="0" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label>Fecha inicio</label>
+                        <input type="date" name="fechaInicio" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha fin</label>
+                        <input type="date" name="fechaFin" required>
+                    </div>
+                </div>
+
+                <div class="flex justify-between gap-4 pt-4">
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg shadow">Guardar</button>
+                    <a href="/empleados" class="w-full text-center bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 rounded-lg">Cancelar</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</body>
+</html>
