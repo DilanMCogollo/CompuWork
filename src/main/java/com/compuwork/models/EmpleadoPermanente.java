@@ -29,6 +29,7 @@ public class EmpleadoPermanente extends Empleado {
     public  LocalDate getFechaInicio() {
         return fechaInicio;
     }
+    public double getSalario() { return salario; }
 
     @Override
     public double calcularSalario(){
